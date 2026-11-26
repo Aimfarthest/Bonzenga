@@ -1,0 +1,239 @@
+[
+ {
+  "id": "BZ001",
+  "slug": "lace-frontal-lisse-24",
+  "nom": "Lace frontal lisse 24\"",
+  "categorie": "perruques",
+  "type": "Lace frontal",
+  "matiere": "Cheveux naturels",
+  "texture": "Lisse",
+  "longueur": 24,
+  "couleur": "Noir naturel",
+  "densite": 180,
+  "tailles": [
+   "S",
+   "M",
+   "L"
+  ],
+  "prix": 220,
+  "ancienPrix": null,
+  "stock": 5,
+  "images": [],
+  "description": "Lace frontal en cheveux naturels, raie libre et ligne d'implantation discrète. Se coiffe, se lisse et se colore.",
+  "badges": [
+   "Nouveau"
+  ],
+  "couleurs": [
+   {
+    "n": "Noir naturel",
+    "h": "#1a1411"
+   },
+   {
+    "n": "Brun chocolat",
+    "h": "#4a2c1e"
+   },
+   {
+    "n": "Blond miel",
+    "h": "#c79a5e"
+   }
+  ]
+ },
+ {
+  "id": "BZ002",
+  "slug": "full-lace-ondulee-26",
+  "nom": "Full lace ondulée 26\"",
+  "categorie": "perruques",
+  "type": "Full lace",
+  "matiere": "Cheveux naturels",
+  "texture": "Ondulé",
+  "longueur": 26,
+  "couleur": "Brun foncé",
+  "densite": 200,
+  "tailles": [
+   "M",
+   "L"
+  ],
+  "prix": 380,
+  "ancienPrix": 420,
+  "stock": 2,
+  "images": [],
+  "description": "Full lace respirante, coiffable en queue-de-cheval haute. Ondulations souples et brillantes.",
+  "badges": [
+   "Dernières pièces",
+   "Promo"
+  ],
+  "couleurs": [
+   {
+    "n": "Brun foncé",
+    "h": "#3b2218"
+   },
+   {
+    "n": "Auburn",
+    "h": "#7a3b22"
+   }
+  ]
+ },
+ {
+  "id": "BZ003",
+  "slug": "closure-bouclee-18",
+  "nom": "Closure bouclée 18\"",
+  "categorie": "perruques",
+  "type": "Closure",
+  "matiere": "Cheveux naturels",
+  "texture": "Bouclé",
+  "longueur": 18,
+  "couleur": "Noir naturel",
+  "densite": 150,
+  "tailles": [
+   "S",
+   "M"
+  ],
+  "prix": 150,
+  "ancienPrix": null,
+  "stock": 8,
+  "images": [],
+  "description": "Closure 4x4 aux boucles définies, légère et facile à poser pour un quotidien sans effort.",
+  "badges": [],
+  "couleurs": [
+   {
+    "n": "Noir naturel",
+    "h": "#1a1411"
+   },
+   {
+    "n": "Brun",
+    "h": "#4a2c1e"
+   }
+  ]
+ },
+ {
+  "id": "BZ004",
+  "slug": "bob-lisse-12",
+  "nom": "Bob lisse 12\"",
+  "categorie": "perruques",
+  "type": "Bob",
+  "matiere": "Synthétique",
+  "texture": "Lisse",
+  "longueur": 12,
+  "couleur": "Noir",
+  "densite": 130,
+  "tailles": [
+   "M"
+  ],
+  "prix": 60,
+  "ancienPrix": null,
+  "stock": 12,
+  "images": [],
+  "description": "Bob synthétique effet cheveux naturels, prêt à porter, idéal pour le bureau et les sorties.",
+  "badges": [
+   "Nouveau"
+  ],
+  "couleurs": [
+   {
+    "n": "Noir",
+    "h": "#120e0c"
+   },
+   {
+    "n": "Brun",
+    "h": "#4a2c1e"
+   },
+   {
+    "n": "Blond cendré",
+    "h": "#b9a27a"
+   }
+  ]
+ },
+ {
+  "id": "BZ005",
+  "slug": "frontale-crepue-20",
+  "nom": "Frontale crépue 20\"",
+  "categorie": "perruques",
+  "type": "Frontale",
+  "matiere": "Cheveux naturels",
+  "texture": "Crépu",
+  "longueur": 20,
+  "couleur": "Noir naturel",
+  "densite": 180,
+  "tailles": [
+   "S",
+   "M",
+   "L"
+  ],
+  "prix": 240,
+  "ancienPrix": null,
+  "stock": 0,
+  "images": [],
+  "description": "Texture crépue naturelle, volume généreux et ligne frontale fondue. Actuellement épuisée : écrivez-nous pour la précommande.",
+  "badges": [],
+  "couleurs": [
+   {
+    "n": "Noir naturel",
+    "h": "#1a1411"
+   }
+  ]
+ },
+ {
+  "id": "BZ006",
+  "slug": "shampoing-perruque",
+  "nom": "Shampoing doux pour perruque",
+  "categorie": "entretien",
+  "type": "Shampoing",
+  "matiere": "",
+  "texture": "",
+  "longueur": null,
+  "couleur": "",
+  "densite": null,
+  "tailles": [],
+  "prix": 12,
+  "ancienPrix": null,
+  "stock": 20,
+  "images": [],
+  "description": "Nettoie sans dessécher les cheveux ni la dentelle. Flacon 250 ml.",
+  "badges": [],
+  "couleurs": []
+ },
+ {
+  "id": "BZ007",
+  "slug": "spray-brillance",
+  "nom": "Spray brillance et démêlant",
+  "categorie": "entretien",
+  "type": "Spray",
+  "matiere": "",
+  "texture": "",
+  "longueur": null,
+  "couleur": "",
+  "densite": null,
+  "tailles": [],
+  "prix": 10,
+  "ancienPrix": null,
+  "stock": 15,
+  "images": [],
+  "description": "Démêle, nourrit et ajoute de la brillance entre deux lavages.",
+  "badges": [
+   "Nouveau"
+  ],
+  "couleurs": []
+ },
+ {
+  "id": "BZ008",
+  "slug": "kit-pose",
+  "nom": "Kit de pose : bonnet, colle et peigne",
+  "categorie": "accessoires",
+  "type": "Kit",
+  "matiere": "",
+  "texture": "",
+  "longueur": null,
+  "couleur": "",
+  "densite": null,
+  "tailles": [],
+  "prix": 18,
+  "ancienPrix": 22,
+  "stock": 3,
+  "images": [],
+  "description": "Bonnet de perruque, colle pour lace et peigne à queue. Tout pour une pose propre.",
+  "badges": [
+   "Dernières pièces",
+   "Promo"
+  ],
+  "couleurs": []
+ }
+]
