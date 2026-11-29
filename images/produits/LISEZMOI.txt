@@ -1,0 +1,12 @@
+PHOTOS DES PRODUITS
+Chaque produit a son dossier. Déposez-y vos photos, en les nommant :
+   1.webp  = photo principale (carte boutique + fiche produit)
+   2.webp, 3.webp, 4.webp, 5.webp = photos supplémentaires (miniatures sur la fiche produit)
+Format conseillé : .webp (aussi acceptés : .jpg et .png). Portrait 3:4, environ 900 x 1200 px.
+Vous pouvez supprimer le fichier .gitkeep une fois la photo ajoutée.
+
+perruques/<texture>/<modele>/            ex. perruques/lisse/bandeau/1.webp
+entretien-coiffage/<produit>/            ex. entretien-coiffage/bain-de-creme/1.webp
+soins-naturels/<groupe>/<produit>/       ex. soins-naturels/hydratation-nutrition/beurre-de-karite/1.webp
+
+Les prix, descriptions et stocks se modifient dans data/products.json (champs prix, description, stock).

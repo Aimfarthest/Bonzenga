@@ -1,0 +1,10 @@
+DOSSIER IMAGES : le site trouve tout seul les fichiers selon leur NOM (et leur dossier).
+Formats acceptés : .webp (conseillé), .png, .jpg, .svg. Supprimez l'ancien fichier si vous changez de format.
+
+logo/logo.webp                En-tête (en haut à gauche, retour à l'accueil) + secours du logo d'accueil.
+hero/hero.webp                Grand logo au centre de l'accueil (le logo complet "Bonzenga by chag").
+hero/fond.webp                Photo de fond de l'accueil (FACULTATIF, ajoutez-la seulement si vous voulez un fond).
+favicon/favicon.webp          Icône de l'onglet du navigateur.
+favicon/apple-touch-icon.png  Icône écran d'accueil iPhone (180x180, fond plein).
+icons/                        mail, whatsapp, tiktok, instagram, facebook, phone, cart (facultatif).
+produits/                     Photos des produits (voir produits/LISEZMOI.txt).

@@ -14,7 +14,4 @@ var q=0;new MutationObserver(function(){cancelAnimationFrame(q);q=requestAnimati
 // menu : bouton panier + compteur
 $("#menu-cart").onclick=function(){$("#cart-open").click()};
 var cc=$("#cart-count");function sync(){var n=+cc.textContent||0,m=$("#menu-count");m.textContent=n;m.classList.toggle("on",n>0)}new MutationObserver(sync).observe(cc,{childList:true,characterData:true,subtree:true});sync();
-// progression de la commande
-var f=$("#cart-form");function prog(){var n=0;["nom","tel","ville","adresse"].forEach(function(k){if(f.elements[k].value.trim())n++});if(f.elements.cgv.checked)n++;if(+cc.textContent>0)n++;$("#prog-bar").style.width=Math.round(n/6*100)+"%"}
-["input","change","click"].forEach(function(t){f.addEventListener(t,function(){setTimeout(prog,0)})});new MutationObserver(prog).observe(cc,{childList:true,characterData:true,subtree:true});prog();
 })();

@@ -21,6 +21,6 @@ document.addEventListener("DOMContentLoaded",function(){
   document.getElementById("ck-no").onclick=function(){save({stats:false,ads:false})};
   document.getElementById("ck-perso").onclick=function(){document.getElementById("ck-opts").hidden=false};
   document.getElementById("ck-save").onclick=function(){save({stats:document.getElementById("ck-stats").checked,ads:document.getElementById("ck-ads").checked})};
-  var r=document.getElementById("rouvrir-cookies");if(r)r.onclick=function(){b.classList.add("open")};
+  var r=document.getElementById("rouvrir-cookies");if(r)r.onclick=function(ev){ev.preventDefault();b.classList.add("open")};
 });
 })();
