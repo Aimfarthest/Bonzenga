@@ -19,23 +19,29 @@ function show(n){step=n;BZ.$$(".step").forEach(function(s){s.hidden=+s.dataset.s
 function bad(n){var el=null;BZ.$$('[data-step="'+n+'"] [required]').forEach(function(x){x.classList.remove("bad");if(!el&&!x.checkValidity())el=x});
   if(el){el.classList.add("bad");$("#cart-err").textContent="Veuillez renseigner "+(el.getAttribute("data-lbl")||"ce champ")+".";try{el.focus()}catch(e){}return true}return false}
 function totals(){var sub=0;items.forEach(function(i){var p=prod(i.id);if(p)sub+=p.prix*i.q});
-  var rem=promo?Math.round(sub*promo.pct)/100:0,z=C.zones.filter(function(z){return z.id===$("#zone").value})[0]||C.zones[0],ret=document.getElementById("m2").checked;
-  var liv=ret?0:z.frais;return{sub:sub,rem:rem,liv:liv,zn:ret?"Retrait à la boutique":z.nom,total:sub-rem+liv}}
+  var rem=promo?Math.round(sub*promo.pct)/100:0,z=C.zones.find(function(zone){return zone.id===$("#zone").value}),ret=$("#m2").checked;
+  return{sub:sub,rem:rem,liv:ret?0:z?z.fraisCDF:null,zn:ret?"Retrait à Kintambo":z?z.nom:"À préciser",ret:ret,total:sub-rem}}
+function shipping(t){return t.ret?"Sans frais de livraison":t.liv===null?"À confirmer":BZ.cdf(t.liv)}
+function totalLabel(t){return BZ.money(t.total)+(t.ret?"":t.liv===null?" + livraison à confirmer":" + "+BZ.cdf(t.liv))}
 function render(){
   var n=items.reduce(function(a,i){return a+i.q},0),cn=$("#cart-count");cn.textContent=n;cn.classList.toggle("on",n>0);
   $("#dtitle").textContent="Mon panier"+(n?" ("+n+")":"");if(!P.length)return;items=items.filter(function(i){return prod(i.id)});
   $("#cart-lines").innerHTML=items.map(function(i,k){var p=prod(i.id);return'<div class="line"><div>'+BZ.ph(p)+'</div><div><strong>'+BZ.esc(p.nom)+'</strong><div class="meta">'+(i.v?BZ.esc(i.v)+" · ":"")+"Réf. "+p.id+"<br>"+BZ.money(p.prix)+'</div><div class="qty"><button type="button" aria-label="Retirer une unité" data-m="'+k+'">−</button><span aria-live="polite">'+i.q+'</span><button type="button" aria-label="Ajouter une unité" data-p="'+k+'">+</button></div></div><button type="button" class="icon-btn" style="width:44px;height:44px" aria-label="Supprimer '+BZ.esc(p.nom)+'" data-d="'+k+'">✕</button></div>'}).join("");
   var has=items.length;$("#steps").hidden=!has;$("#dfoot").hidden=!has;$("#stepper").hidden=!has;$("#vide").hidden=!!has;if(!has&&step!==1)show(1);
-  var t=totals();$("#cart-tot").innerHTML='<div class="tot"><span>Sous-total</span><span>'+BZ.money(t.sub)+"</span></div>"+(t.rem?'<div class="tot"><span>Remise ('+promo.code+")</span><span>−"+BZ.money(t.rem)+"</span></div>":"")+'<div class="tot"><span>Livraison</span><span>'+(t.liv?BZ.money(t.liv):"à confirmer")+'</span></div><div class="tot g"><span>Total</span><span>'+BZ.money(t.total)+"</span></div>"}
+  var t=totals();$("#cart-tot").innerHTML='<div class="tot"><span>Sous-total</span><span>'+BZ.money(t.sub)+"</span></div>"+(t.rem?'<div class="tot"><span>Remise ('+promo.code+")</span><span>−"+BZ.money(t.rem)+"</span></div>":"")+'<div class="tot"><span>Livraison</span><span>'+shipping(t)+'</span></div><div class="tot g"><span>Total indicatif</span><span>'+totalLabel(t)+"</span></div>"}
 function message(){var f=$("#cart-form"),v=function(n){return f.elements[n].value.trim()},t=totals(),d=new Date(),
   no="BZ-"+String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+"-"+Math.floor(100+Math.random()*900);
   var l=["*Nouvelle commande "+no+"*","Date : "+d.toLocaleString("fr-FR"),"","*Articles*"];
   items.forEach(function(i){var p=prod(i.id);l.push("• "+p.nom+" (réf. "+p.id+")"+(i.v?" – "+i.v:"")+" × "+i.q+" = "+BZ.money(p.prix*i.q))});
   l.push("","Sous-total : "+BZ.money(t.sub));if(t.rem)l.push("Remise ("+promo.code+") : −"+BZ.money(t.rem));
-  l.push("Livraison ("+t.zn+") : "+(t.liv?BZ.money(t.liv):"à confirmer"),"*Total : "+BZ.money(t.total)+"*","","Nom : "+v("nom"),"Téléphone : "+v("tel"),"Ville/quartier : "+v("ville"),"Adresse : "+v("adresse"),"Réception : "+(document.getElementById("m2").checked?"Retrait":"Livraison"),"Paiement : "+v("paiement"));
+  l.push("Réception ("+t.zn+") : "+shipping(t),"*Total indicatif : "+totalLabel(t)+"*","","Nom : "+v("nom"),"Téléphone : "+v("tel"),"Ville/quartier : "+v("ville"));
+  if(!t.ret)l.push("Adresse : "+v("adresse"));
+  l.push("Paiement : "+v("paiement"));
   if(v("note"))l.push("Note : "+v("note"));l.push("CGV acceptées : oui");var u=BZ.utm();if(u)l.push("Source : "+u);return{no:no,txt:l.join("\n")}}
 document.addEventListener("DOMContentLoaded",function(){
-  load();var z=$("#zone");z.innerHTML=C.zones.filter(function(x){return x.id!=="retrait"}).map(function(x){return'<option value="'+x.id+'">'+BZ.esc(x.nom)+(x.frais?" (+"+BZ.money(x.frais)+")":"")+"</option>"}).join("");
+  load();var z=$("#zone");z.innerHTML='<option value="">Choisir une zone</option>'+C.zones.map(function(x){return'<option value="'+x.id+'">'+BZ.esc(x.nom+" — "+BZ.cdf(x.fraisCDF))+"</option>"}).join("")+'<option value="autre">Autre quartier — tarif à confirmer</option>';
+  var zoneHelp=document.createElement("a");zoneHelp.className="meta";zoneHelp.href="/livraison-paiement.html";zoneHelp.target="_blank";zoneHelp.rel="noopener";zoneHelp.textContent="Voir les quartiers par zone (nouvel onglet)";z.after(zoneHelp);
+  z.dataset.lbl="votre zone de livraison";
   $("#paiement").innerHTML=C.paiements.map(function(x){return"<option>"+BZ.esc(x)+"</option>"}).join("");
   BZ.products().then(function(l){P=l;render();document.addEventListener("click",function(e){var a=e.target.closest("[data-add]");if(a)cart.add(a.dataset.add,"",a)})});
   $("#cart-open").onclick=function(){B.classList.contains("cart-open")?close():open()};$("#cart-close").onclick=close;$("#vide-go").addEventListener("click",close);
@@ -48,7 +54,8 @@ document.addEventListener("DOMContentLoaded",function(){
     if(d.p!==undefined){var it=items[+d.p],p=prod(it.id);if(totQ(it.id)<p.stock)it.q++;else BZ.toast("Stock maximum atteint")}
     if(d.m!==undefined){items[+d.m].q--;if(items[+d.m].q<=0)items.splice(+d.m,1)}
     if(d.d!==undefined)items.splice(+d.d,1);save();render()});
-  ["m1","m2"].forEach(function(id){document.getElementById(id).onchange=function(){$("#zone-box").hidden=document.getElementById("m2").checked;render()}});z.onchange=render;
+  function reception(){var retrait=$("#m2").checked;$("#zone-box").hidden=retrait;z.required=!retrait;$("#adresse").required=!retrait;$("label[for=adresse]").hidden=retrait;$("#adresse").hidden=retrait;render()}
+  ["m1","m2"].forEach(function(id){document.getElementById(id).onchange=reception});z.onchange=render;reception();
   $("#promo-btn").onclick=function(){var c=$("#promo").value.trim().toUpperCase(),m=$("#promo-msg");if(C.promos[c]){promo={code:c,pct:C.promos[c]};m.textContent="Code appliqué : −"+C.promos[c]+" %";m.className="ok"}else{promo=null;m.textContent="Code invalide.";m.className="err"}render()};
   var f=$("#cart-form");
   function ready(){if(bad(2)){show(2);bad(2);return false}if(bad(3)){show(3);bad(3);return false}return true}
